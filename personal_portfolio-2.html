@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>My Personal Portfolio</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      :root {
+  --bg-dark: #0b1020;
+  --bg-mid: #121a2e;
+  --card-bg: rgba(17, 24, 39, 0.8);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text: #e5ecff;
+  --muted: #a7b8d8;
+  --primary: #7c3aed;
+  --secondary: #22d3ee;
+  --accent: #f59e0b;
+  --shadow: 0 18px 40px rgba(15, 23, 42, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(124, 58, 237, 0.22), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(34, 211, 238, 0.18), transparent 30%),
+    linear-gradient(135deg, var(--bg-dark), var(--bg-mid));
+  color: var(--text);
+  line-height: 1.7;
+}
+
+header {
+  padding: 30px 20px 0;
+}
+
+.hero {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 70px 40px;
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(17, 24, 39, 0.92), rgba(15, 23, 42, 0.78));
+  box-shadow: var(--shadow);
+}
+
+.header {
+  max-width: 700px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+  color: #ffffff;
+}
+
+.header h3 {
+  margin-top: 12px;
+  font-size: clamp(1.1rem, 2vw, 1.8rem);
+  font-weight: 500;
+  color: var(--secondary);
+}
+
+.about-me,
+.project,
+.social-media {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 28px 30px;
+  border-radius: 22px;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.about-me h3,
+.project h3,
+.social-media h3 {
+  margin: 0 0 16px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: #ffffff;
+}
+
+.about-me p,
+.project-1 p,
+.project-1 li {
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.btn-1,
+.btn-2 {
+  display: inline-block;
+  margin: 10px 10px 0 0;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  border: none;
+  text-decoration: none;
+  color: #fff;
+}
+
+.btn-1 {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: 0 10px 25px rgba(124, 58, 237, 0.35);
+}
+
+.btn-2 {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.btn-1:hover,
+.btn-2:hover {
+  transform: translateY(-2px);
+  opacity: 0.96;
+}
+
+.project-1 {
+  padding: 24px;
+  border-radius: 18px;
+  background: rgba(148, 163, 184, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.project-1 h4 {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-size: 1.3rem;
+}
+
+.project-1 a,
+.social-media a {
+  color: var(--secondary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.project-1 a:hover,
+.social-media a:hover {
+  color: #7dd3fc;
+}
+
+.project-1 ul {
+  margin: 16px 0 0;
+  padding-left: 20px;
+}
+
+.project-1 li {
+  margin-bottom: 8px;
+}
+
+.social-media {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.social-media > div {
+  flex: 1 1 220px;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.social-media h4 {
+  margin: 0 0 10px;
+  color: #ffffff;
+}
+
+#skills {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 28px 30px;
+  border: 1px solid var(--card-border);
+  border-radius: 22px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+#skills h3 {
+  margin: 0 0 18px;
+  color: #ffffff;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+#skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#skills li {
+  padding: 9px 16px;
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.08);
+  color: var(--muted);
+  font-weight: 600;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+#skills li:hover {
+  transform: translateY(-2px);
+  border-color: var(--secondary);
+  background: rgba(34, 211, 238, 0.15);
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 45px 22px;
+  }
+
+  .about-me,
+  .project,
+  .social-media,
+  #skills {
+    padding: 22px 18px;
+  }
+
+  .btn-1,
+  .btn-2 {
+    width: 100%;
+    margin-right: 0;
+    text-align: center;
+  }
+}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="hero">
+        <div class="header">
+          <h1>Koushik Nemani</h1>
+          <h3>Web Developer</h3>
+        </div>
+      </div>
+    </header>
+    <div class="about-me">
+      <h3>About</h3>
+      <p>Hi, I’m Koushik Nemani.
+
+        I’m a first-year B.Tech Computer Science and Engineering student at
+        Lovely Professional University, India. I’m passionate about Artificial
+        Intelligence, Machine Learning, Python, and web development.
+
+        I’m currently building my technical skills through hands-on projects.
+        My recent project, LibraryHub, helps students reserve library seats
+        online. I’m focused on becoming a skilled AI/ML developer and creating
+        real-world projects that solve meaningful problems.
+      </p>
+      <button class="btn-1">My Projects</button>
+      <button class="btn-2" onclick="alert('Contact ######### for more details')">Contact Me</button>
+    </div>
+    <div class="project">
+      <h3>Projects</h3>
+      <div class="project-1">
+        <h4>LibraryHub</h4>
+        <a href="https://koushiknemanibhema-code.github.io/LibraryHub/" target="_blank">View Project</a>
+        <p>LibraryHub is a web application that allows students to reserve library seats online. It provides a user-friendly interface for students to check seat availability, make reservations, and manage their bookings. The project is built using HTML, CSS, JavaScript, and a backend framework.</p>
+        <h4>Bloom</h4>
+        <a href="https://koushiknemanibhema-code.github.io/Bloom/Project-3/" target="_blank">View Project</a>
+        <p>Bloom is a responsive food menu website featuring pizzas, burgers, pasta, sandwiches, coffee, cold coffee, and brownies with prices and appetizing images.</p>
+        <h4>Northstar</h4>
+        <a href="https://koushiknemanibhema-code.github.io/Northstar/Project_4/" target="_blank">View Project</a>
+        <p>Northstar is a business consulting website that helps organizations develop clear strategies, grow through purposeful marketing, and improve operations through practical change.</p>
+      </div>
+    </div>
+    <div class="social-media">
+      <h3>Connect with me</h3>
+      <div class="linkedin">
+        <h4>LinkedIn</h4>
+        <a href="https://www.linkedin.com/in/koushik-nemani-a550ab447?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">LinkedIn</a>
+      </div>
+      <div class="github">
+        <h4>GitHub</h4>
+        <a href="https://github.com/koushiknemanibhema-code" target="_blank">GitHub</a>
+      </div>
+      <div class="instagram">
+        <h4>Instagram</h4>
+        <a href="https://www.instagram.com/nemani__koushik?utm_source=qr&xtok=MXNyb32g2OXBnNWoyYg==/" target="_blank">Instagram</a>
+      </div>
+    </div>
+    <section id="skills">
+      <h3>Skills</h3>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Python-learning</li>
+      </ul>
+    </section>
+    <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const projectBtn = document.querySelector(".btn-1");
+    const contactBtn = document.querySelector(".btn-2");
+    const projectSection = document.querySelector(".project");
+    const skills = document.querySelectorAll("#skills li");
+
+    // Smooth scroll to projects
+    projectBtn?.addEventListener("click", () => {
+      projectSection?.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+
+    // Custom modal for contact
+    const modal = document.createElement("div");
+    modal.className = "custom-modal";
+    modal.innerHTML = `
+      <div class="modal-box">
+        <button class="modal-close" aria-label="Close">×</button>
+        <h3>Contact Me</h3>
+        <p>Feel free to reach out for collaborations, internships, or projects.</p>
+        <p><strong>Email:</strong> your.email@example.com</p>
+        <p><strong>Phone:</strong> +91 98765 43210</p>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const modalBox = modal.querySelector(".modal-box");
+    const closeBtn = modal.querySelector(".modal-close");
+
+    const openModal = () => {
+      modal.style.display = "flex";
+      modal.setAttribute("aria-hidden", "false");
+    };
+
+    const closeModal = () => {
+      modal.style.display = "none";
+      modal.setAttribute("aria-hidden", "true");
+    };
+
+    // Modal styles
+    modal.style.display = "none";
+    modal.style.position = "fixed";
+    modal.style.inset = "0";
+    modal.style.background = "rgba(0,0,0,0.65)";
+    modal.style.display = "none";
+    modal.style.alignItems = "center";
+    modal.style.justifyContent = "center";
+    modal.style.zIndex = "9999";
+    modal.style.padding = "20px";
+
+    modalBox.style.background = "#111827";
+    modalBox.style.color = "#e5ecff";
+    modalBox.style.width = "min(420px, 100%)";
+    modalBox.style.padding = "28px 24px";
+    modalBox.style.borderRadius = "18px";
+    modalBox.style.boxShadow = "0 18px 40px rgba(0,0,0,0.4)";
+    modalBox.style.position = "relative";
+
+    closeBtn.style.position = "absolute";
+    closeBtn.style.top = "12px";
+    closeBtn.style.right = "14px";
+    closeBtn.style.border = "none";
+    closeBtn.style.background = "transparent";
+    closeBtn.style.color = "#fff";
+    closeBtn.style.fontSize = "1.5rem";
+    closeBtn.style.cursor = "pointer";
+
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    contactBtn?.addEventListener("click", openModal);
+
+    // Add subtle animation to skill pills
+    skills.forEach((skill, index) => {
+      skill.style.opacity = "0";
+      skill.style.transform = "translateY(12px)";
+      skill.style.transition = "all 0.4s ease";
+      skill.style.transitionDelay = `${index * 80}ms`;
+
+      requestAnimationFrame(() => {
+        skill.style.opacity = "1";
+        skill.style.transform = "translateY(0)";
+      });
+    });
+  });
+</script>
+  </body>
+</html>
